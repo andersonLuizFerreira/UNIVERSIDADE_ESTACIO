@@ -1,6 +1,14 @@
+/*
+ * Exercício 6 — Super Trunfo de cidades, nível Aventureiro
+ * Objetivo: evoluir o cadastro básico com leitura de nomes completos e dois indicadores.
+ * Entrada: os dados das duas cartas de cidades.
+ * Saída: os dados cadastrados, a densidade populacional e o PIB per capita de cada carta.
+ */
+
 #include <stdio.h>
 #include <string.h>
 
+// Para portabilidade, a assinatura padrão sem argumentos é int main(void).
 void main(){
     //Dados da carta 1 "C1"
     char C1_Estado = 'A';         //Estado: Uma letra de 'A' a 'H' (representando um dos oito estados). Tipo: char
@@ -37,9 +45,15 @@ void main(){
     scanf(" %c", &C1_Estado);
     
     printf("O Código da Carta: a letra do estado seguida de um número de 01 a 04 (ex: A01, B03).: ");
+    // O código ocupa três caracteres mais o terminador \0. O formato %3s
+    // respeitaria o tamanho dos vetores de código das duas cartas.
     scanf(" %s", C1_Codigo);
     
     printf("Digite o Nome da Cidade: ");
+    // Após scanf, getchar consome um caractere, normalmente o \n pendente.
+    // fgets lê até 49 bytes do nome, incluindo espaços, e reserva espaço
+    // para \0. Após uma leitura bem-sucedida, strcspn localiza o \n para
+    // substituí-lo por \0. A sequência se repete na segunda carta.
     getchar();
     fgets(C1_Cidade,50,stdin);
     C1_Cidade[strcspn(C1_Cidade, "\n")] = '\0';
@@ -58,6 +72,10 @@ void main(){
     scanf("%d", &C1_QtePtoTur);
 
     //Nível Aventureiro
+    // Densidade = população / área em km². PIB per capita = PIB / população.
+    // Para exibir PIB per capita em reais, informe o PIB em reais. Área e
+    // população devem ser positivas para que os dois cálculos façam sentido.
+    // O mesmo cálculo é aplicado à segunda carta.
     C1_densidade_pop = (float) C1_Populacao / C1_AreaCidade; //Calcula a densidade populacional da carta 1
     C1_PIB_per_capta = (float) C1_PIB / C1_Populacao;       //Calcula a renda per capta da carta 1
 
@@ -124,6 +142,8 @@ void main(){
     
     printf("*  PIB: R$%.2f\n", C1_PIB);
 
+    // Na saída das duas cartas, %d espera a quantidade como int. Passar
+    // seu endereço, como neste trecho, pode produzir um resultado incorreto.
     printf("*  Número de Pontos Turísticos: %d\n", &C1_QtePtoTur);
     
     printf("*  Densidade populacional: %.2f hab/Km2 \n", C1_densidade_pop);

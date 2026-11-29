@@ -1,6 +1,14 @@
+/*
+ * Exercício 7 — Super Trunfo de cidades, nível Mestre
+ * Objetivo: comparar as duas cartas por atributo e praticar operadores relacionais.
+ * Entrada: dados de cadastro das duas cidades.
+ * Saída: os dados de cada carta, a pontuação chamada superpoder e uma tabela de comparações.
+ */
+
 #include <stdio.h>
 #include <string.h>
 
+// Para portabilidade, a assinatura padrão sem argumentos é int main(void).
 void main(){
     //Dados da carta 1 "C1"
     char C1_Estado = 'A';         //Estado: Uma letra de 'A' a 'H' (representando um dos oito estados). Tipo: char
@@ -37,15 +45,23 @@ void main(){
     scanf(" %c", &C1_Estado);
     
     printf("O Código da Carta: a letra do estado seguida de um número de 01 a 04 (ex: A01, B03).: ");
+    // O vetor do código guarda três caracteres e o terminador \0.
+    // A leitura com %s precisa de largura para respeitar esse limite.
     scanf(" %s", C1_Codigo);
     
     printf("Digite o Nome da Cidade: ");
+    // getchar consome um caractere da entrada, normalmente a quebra de
+    // linha deixada por scanf. fgets aceita espaços e limita a leitura
+    // ao tamanho do vetor. strcspn permite remover a quebra de linha.
     getchar();
     fgets(C1_Cidade,50,stdin);
     C1_Cidade[strcspn(C1_Cidade, "\n")] = '\0';
     //scanf(" %s", C1_Cidade);
 
     printf("\nPopulação: O número de habitantes da cidade: ");
+    // Nesta versão, a população é unsigned long. Na leitura, %lu espera
+    // unsigned long *. Na exibição, %lu espera um valor unsigned long.
+    // O %d usado nas duas cartas é incompatível com esse tipo.
     scanf("%d", &C1_Populacao);
 
     printf("Área (em km²): A área da cidade em quilômetros quadrados: ");
@@ -58,10 +74,16 @@ void main(){
     scanf("%d", &C1_QtePtoTur);
 
     //Nível Aventureiro
+    // Os indicadores reaproveitam as fórmulas do nível Aventureiro.
+    // Use área e população positivas para obter indicadores válidos.
     C1_densidade_pop = (float) C1_Populacao / C1_AreaCidade; //Calcula a densidade populacional da carta 1
     C1_PIB_per_capta = (float) C1_PIB / C1_Populacao;       //Calcula a renda per capta da carta 1
 
     //Nível Mestre
+    // O superpoder soma população, área, PIB, pontos turísticos, densidade,
+    // PIB per capita e o inverso da densidade. A densidade aparece duas
+    // vezes, diretamente e no inverso. É a fórmula deste código, em que
+    // atributos com valores maiores podem dominar a soma por escala.
     float C1_superPoder = (float)C1_Populacao + 
                         C1_AreaCidade + 
                         C1_PIB + 
@@ -142,6 +164,8 @@ void main(){
     
     printf("*  PIB: R$%.2f\n", C1_PIB);
 
+    // %d espera um inteiro, mas aqui recebe um endereço com &. O mesmo
+    // ocorre no número de pontos turísticos da segunda carta.
     printf("*  Número de Pontos Turísticos: %d\n", &C1_QtePtoTur);
     
     printf("*  Densidade populacional: %.2f hab/Km2 \n", C1_densidade_pop);
@@ -192,6 +216,9 @@ void main(){
     printf("**********************    Resultado do Desafio     ***********************************\n");
     printf("*               0 - PERDEU               1 - VENCEU                                  *\n");
     printf("*                                                                                    *\n");
+    // Cada comparação retorna 0 ou 1. Com >= e <=, um empate dá 1 às
+    // duas cartas. Com > e <, um empate dá 0 às duas. A regra aplicada
+    // à densidade neste código favorece o maior valor.
     printf("*  População:               Cidade 01 - %d    |     Cidade 2 - %d                      *\n", C1_Populacao >= C2_Populacao, C1_Populacao <= C2_Populacao);
 
     printf("*  Área (em km²):           Cidade 01 - %d    |     Cidade 2 - %d                      *\n", C1_AreaCidade > C2_AreaCidade, C1_AreaCidade < C2_AreaCidade);
