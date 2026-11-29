@@ -1,6 +1,16 @@
+/*
+ * Exercício 4 — Super Trunfo de cidades, nível Básico
+ * Objetivo: representar duas cartas com variáveis e praticar entrada e saída.
+ * Entrada: estado, código, cidade, população, área, PIB e pontos turísticos por carta.
+ * Saída: um resumo das duas cartas cadastradas. A comparação vem no nível Mestre.
+ */
+
 #include <stdio.h>
 
-int main(void){
+// Para portabilidade, a assinatura padrão sem argumentos é int main(void).
+void main(){
+    // Os prefixos C1_ e C2_ mantêm os campos das duas cartas separados.
+    // O código A01 tem três caracteres e ocupa quatro bytes com o terminador \0.
     //Dados da carta 1 "C1"
     char C1_Estado = 'A';         //Estado: Uma letra de 'A' a 'H' (representando um dos oito estados). Tipo: char
     char C1_Codigo[4] = "A01";      //Código da Carta: A letra do estado seguida de um número de 01 a 04 (ex: A01, B03). Tipo: char[] (um array de caracteres, ou string)
@@ -23,6 +33,8 @@ int main(void){
     printf("********************************************\n");
     printf("***        Jogo Super Trunfo            *** \n");
     printf("********************************************\n\n");
+    // As leituras seguem a ordem dos campos mostrados no terminal. scanf
+    // recebe endereços para preencher as variáveis e retorna quantos valores leu.
     //Carta 1
     printf("Vamos digitar os dados da Carta 1\n");
     printf("Digite...\n"); 
@@ -31,10 +43,13 @@ int main(void){
     scanf(" %c", &C1_Estado);
     
     printf("O Código da Carta: a letra do estado seguida de um número de 01 a 04 (ex: A01, B03).: ");
-    scanf(" %3s", C1_Codigo);
+    // As leituras de código precisam de largura máxima 3 para um vetor de
+    // quatro bytes. O formato %s também para no primeiro espaço do nome
+    // da cidade. O nível Aventureiro mostra outra forma de fazer essa leitura.
+    scanf(" %s", C1_Codigo);
     
     printf("Digite o Nome da Cidade: ");
-    scanf(" %49s", C1_Cidade);
+    scanf(" %s", C1_Cidade);
 
     printf("\nPopulação: O número de habitantes da cidade: ");
     scanf("%d", &C1_Populacao);
@@ -57,10 +72,10 @@ int main(void){
     scanf(" %c", &C2_Estado);
     
     printf("O Código da Carta: a letra do estado seguida de um número de 01 a 04 (ex: A01, B03).: ");
-    scanf("%3s", C2_Codigo);
+    scanf("%s", C2_Codigo);
     
     printf("Digite o Nome da Cidade: ");
-    scanf("%49s", C2_Cidade);
+    scanf("%s", C2_Cidade);
 
     printf("População: O número de habitantes da cidade: ");
     scanf("%d", &C2_Populacao);
@@ -86,6 +101,8 @@ int main(void){
     Número de Pontos Turísticos: 50
     */
 
+    // Nesta etapa, o programa apenas apresenta o cadastro. Os primeiros
+    // indicadores calculados aparecem no nível Aventureiro.
     printf("\n\nAgora vamos revisar as cartas...\n");
     printf("****************************************************\n");
     printf("***************** Carta 1 **************************\n");
@@ -102,8 +119,9 @@ int main(void){
     
     printf("*  PIB: %.2f\n", C1_PIB);
 
-    // printf recebe o valor; o operador & só é usado no scanf para fornecer o endereço.
-    printf("*  Número de Pontos Turísticos: %d\n", C1_QtePtoTur);
+    // Na saída, %d espera a quantidade como int. Aqui foi passado o endereço.
+    // O mesmo ponto aparece na exibição da segunda carta.
+    printf("*  Número de Pontos Turísticos: %d\n", &C1_QtePtoTur);
     printf("****************************************************\n\n\n");
 
     /*
@@ -133,7 +151,7 @@ int main(void){
     
     printf("*  PIB: %.2f\n", C2_PIB);
 
-    printf("*  Número de Pontos Turísticos: %d\n", C2_QtePtoTur);
+    printf("*  Número de Pontos Turísticos: %d\n", &C2_QtePtoTur);
     printf("****************************************************\n\n\n");
 
 
@@ -142,5 +160,5 @@ int main(void){
     printf("****************************************************\n");
     
     
-    return 0;
+    
 }

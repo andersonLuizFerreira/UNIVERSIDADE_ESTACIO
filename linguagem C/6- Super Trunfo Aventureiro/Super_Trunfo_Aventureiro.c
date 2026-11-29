@@ -1,12 +1,20 @@
+/*
+ * Exercício 6 — Super Trunfo de cidades, nível Aventureiro
+ * Objetivo: evoluir o cadastro básico com leitura de nomes completos e dois indicadores.
+ * Entrada: os dados das duas cartas de cidades.
+ * Saída: os dados cadastrados, a densidade populacional e o PIB per capita de cada carta.
+ */
+
 #include <stdio.h>
 #include <string.h>
 
-int main(void){
+// Para portabilidade, a assinatura padrão sem argumentos é int main(void).
+void main(){
     //Dados da carta 1 "C1"
     char C1_Estado = 'A';         //Estado: Uma letra de 'A' a 'H' (representando um dos oito estados). Tipo: char
     char C1_Codigo[4] = "A01";      //Código da Carta: A letra do estado seguida de um número de 01 a 04 (ex: A01, B03). Tipo: char[] (um array de caracteres, ou string)
     char C1_Cidade[50] = "NONE";     //Nome da Cidade: O nome da cidade. Tipo: char[] (string) 
-    unsigned long C1_Populacao = 0;       //População: O número de habitantes da cidade. Tipo: unsigned long
+    int C1_Populacao = 0;       //População: O número de habitantes da cidade. Tipo: int
     float C1_AreaCidade = 0;    //Área (em km²): A área da cidade em quilômetros quadrados. Tipo: float
     float C1_PIB = 0;           //PIB: O Produto Interno Bruto da cidade. Tipo: float
     int C1_QtePtoTur = 0;        //Número de Pontos Turísticos: A quantidade de pontos turísticos na cidade Tipo: int.
@@ -17,7 +25,7 @@ int main(void){
     char C2_Estado = 'B';         //Estado: Uma letra de 'A' a 'H' (representando um dos oito estados). Tipo: char
     char C2_Codigo[4] = "B01";      //Código da Carta: A letra do estado seguida de um número de 01 a 04 (ex: A01, B03). Tipo: char[] (um array de caracteres, ou string)
     char C2_Cidade[50] = "NONE";     //Nome da Cidade: O nome da cidade. Tipo: char[] (string) 
-    unsigned long int C2_Populacao = 0;       //População: O número de habitantes da cidade. Tipo:unsigned long
+    int C2_Populacao = 0;       //População: O número de habitantes da cidade. Tipo: int
     float C2_AreaCidade = 0;    //Área (em km²): A área da cidade em quilômetros quadrados. Tipo: float
     float C2_PIB = 0;           //PIB: O Produto Interno Bruto da cidade. Tipo: float
     int C2_QtePtoTur = 0;        //Número de Pontos Turísticos: A quantidade de pontos turísticos na cidade Tipo: int.
@@ -37,16 +45,22 @@ int main(void){
     scanf(" %c", &C1_Estado);
     
     printf("O Código da Carta: a letra do estado seguida de um número de 01 a 04 (ex: A01, B03).: ");
-    scanf(" %3s", C1_Codigo);
+    // O código ocupa três caracteres mais o terminador \0. O formato %3s
+    // respeitaria o tamanho dos vetores de código das duas cartas.
+    scanf(" %s", C1_Codigo);
     
     printf("Digite o Nome da Cidade: ");
+    // Após scanf, getchar consome um caractere, normalmente o \n pendente.
+    // fgets lê até 49 bytes do nome, incluindo espaços, e reserva espaço
+    // para \0. Após uma leitura bem-sucedida, strcspn localiza o \n para
+    // substituí-lo por \0. A sequência se repete na segunda carta.
     getchar();
     fgets(C1_Cidade,50,stdin);
     C1_Cidade[strcspn(C1_Cidade, "\n")] = '\0';
     //scanf(" %s", C1_Cidade);
 
     printf("\nPopulação: O número de habitantes da cidade: ");
-    scanf("%lu", &C1_Populacao);
+    scanf("%d", &C1_Populacao);
 
     printf("Área (em km²): A área da cidade em quilômetros quadrados: ");
     scanf("%f", &C1_AreaCidade);
@@ -57,25 +71,13 @@ int main(void){
     printf("Número de Pontos Turísticos: A quantidade de pontos turísticos na cidade: ");
     scanf("%d", &C1_QtePtoTur);
 
-    // Área e população precisam ser positivas para evitar divisão por zero.
-    if (C1_AreaCidade <= 0 || C1_Populacao == 0) {
-        printf("Área e população da Carta 1 devem ser maiores que zero.\n");
-        return 1;
-    }
-
     //Nível Aventureiro
+    // Densidade = população / área em km². PIB per capita = PIB / população.
+    // Para exibir PIB per capita em reais, informe o PIB em reais. Área e
+    // população devem ser positivas para que os dois cálculos façam sentido.
+    // O mesmo cálculo é aplicado à segunda carta.
     C1_densidade_pop = (float) C1_Populacao / C1_AreaCidade; //Calcula a densidade populacional da carta 1
     C1_PIB_per_capta = (float) C1_PIB / C1_Populacao;       //Calcula a renda per capta da carta 1
-
-    //Nível Mestre
-    float C1_superPoder = (float)C1_Populacao + 
-                        C1_AreaCidade + 
-                        C1_PIB + 
-                        (float)C1_QtePtoTur + 
-                        C1_densidade_pop + 
-                        C1_PIB_per_capta +
-                        (1/C1_densidade_pop);
-
 
 
 
@@ -88,7 +90,7 @@ int main(void){
     scanf(" %c", &C2_Estado);
     
     printf("O Código da Carta: a letra do estado seguida de um número de 01 a 04 (ex: A01, B03).: ");
-    scanf("%3s", C2_Codigo);
+    scanf("%s", C2_Codigo);
     
     printf("Digite o Nome da Cidade: ");
     //scanf("%s", C2_Cidade);
@@ -97,7 +99,7 @@ int main(void){
     C2_Cidade[strcspn(C2_Cidade, "\n")] = '\0';
 
     printf("População: O número de habitantes da cidade: ");
-    scanf("%lu", &C2_Populacao);
+    scanf("%d", &C2_Populacao);
 
     printf("Área (em km²): A área da cidade em quilômetros quadrados: ");
     scanf("%f", &C2_AreaCidade);
@@ -108,23 +110,10 @@ int main(void){
     printf("Número de Pontos Turísticos: A quantidade de pontos turísticos na cidade: ");
     scanf("%d", &C2_QtePtoTur);
     
-    if (C2_AreaCidade <= 0 || C2_Populacao == 0) {
-        printf("Área e população da Carta 2 devem ser maiores que zero.\n");
-        return 1;
-    }
-
     //Nível Aventureiro
     C2_densidade_pop = (float) C2_Populacao / C2_AreaCidade; //Calcula a densidade populacional da carta 2
     C2_PIB_per_capta = (float) C2_PIB / C2_Populacao;       //Calcula a renda per capta da carta 2
     
-    //Nível Mestre
-    float C2_superPoder = (float)C2_Populacao + 
-                        C2_AreaCidade + 
-                        C2_PIB + 
-                        (float)C2_QtePtoTur + 
-                        C2_densidade_pop + 
-                        C2_PIB_per_capta +
-                        (1/C2_densidade_pop);
 
     /*
     Carta 1:
@@ -147,19 +136,19 @@ int main(void){
     
     printf("*  Cidade: %s\n", C1_Cidade);
 
-    printf("*  População: %lu hab\n", C1_Populacao);
+    printf("*  População: %d hab\n", C1_Populacao);
 
     printf("*  Área (em km²): %.2f\n", C1_AreaCidade);
     
     printf("*  PIB: R$%.2f\n", C1_PIB);
 
-    printf("*  Número de Pontos Turísticos: %d\n", C1_QtePtoTur);
+    // Na saída das duas cartas, %d espera a quantidade como int. Passar
+    // seu endereço, como neste trecho, pode produzir um resultado incorreto.
+    printf("*  Número de Pontos Turísticos: %d\n", &C1_QtePtoTur);
     
     printf("*  Densidade populacional: %.2f hab/Km2 \n", C1_densidade_pop);
     
     printf("*  PIB per capta: R$%.2f \n", C1_PIB_per_capta);
-
-    printf("*  $$$$$$ SUPER PODER %.2f $$$$$$ \n", C1_superPoder);
     
     printf("****************************************************\n\n\n");
 
@@ -184,42 +173,24 @@ int main(void){
     
     printf("*  Cidade: %s\n", C2_Cidade);
 
-    printf("*  População: %lu hab\n", C2_Populacao);
+    printf("*  População: %d hab\n", C2_Populacao);
 
     printf("*  Área (em km²): %.2f\n", C2_AreaCidade);
     
     printf("*  PIB: R$%.2f\n", C2_PIB);
 
-    printf("*  Número de Pontos Turísticos: %d\n", C2_QtePtoTur);
+    printf("*  Número de Pontos Turísticos: %d\n", &C2_QtePtoTur);
 
     printf("*  Densidade populacional: %.2f hab/Km2 \n", C2_densidade_pop);
     
     printf("*  PIB per capta: R$%.2f \n", C2_PIB_per_capta);
-
-    printf("*  $$$$$$ SUPER PODER %.2f $$$$$$ \n", C2_superPoder);
     printf("****************************************************\n\n\n");
 
-    printf("**************************************************************************************\n");
-    printf("**********************    Resultado do Desafio     ***********************************\n");
-    printf("*               0 - PERDEU               1 - VENCEU                                  *\n");
-    printf("*                                                                                    *\n");
-    printf("*  População:               Cidade 01 - %d    |     Cidade 2 - %d                      *\n", C1_Populacao >= C2_Populacao, C1_Populacao <= C2_Populacao);
 
-    printf("*  Área (em km²):           Cidade 01 - %d    |     Cidade 2 - %d                      *\n", C1_AreaCidade > C2_AreaCidade, C1_AreaCidade < C2_AreaCidade);
     
-    printf("*  PIB:                     Cidade 01 - %d    |     Cidade 2 - %d                      *\n", C1_PIB > C2_PIB , C1_PIB < C2_PIB);
-
-    printf("*  Núm de Ptos Turísticos:  Cidade 01 - %d    |     Cidade 2 - %d                      *\n", C1_QtePtoTur >= C2_QtePtoTur, C1_QtePtoTur <= C2_QtePtoTur);
-
-    printf("*  Densidade populacional:  Cidade 01 - %d    |     Cidade 2 - %d                      *\n", C1_densidade_pop >= C2_densidade_pop, C1_densidade_pop <= C2_densidade_pop);
-    
-    printf("*  PIB per capta:           Cidade 01 - %d    |     Cidade 2 - %d                      *\n", C1_PIB_per_capta >= C2_PIB_per_capta , C1_PIB_per_capta <= C2_PIB_per_capta);
-
-    printf("*  $$$$$$ SUPER PODER :     Cidade 01 - %d    |     Cidade 2 - %d                      *\n", C1_superPoder >= C2_superPoder , C1_superPoder <= C2_superPoder);
-
-    printf("*                                            FIM                                     *\n");
-    printf("****************************************************************************************\n");
+    printf("*                   FIM                            *\n");
+    printf("****************************************************\n");
     
     
-    return 0;
+    
 }
