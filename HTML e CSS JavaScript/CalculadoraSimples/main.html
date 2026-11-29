@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <title>Calculadora simples</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    </head>
+    <body class="container">
+        <form id="form-calculadora" class="form m-2">
+            <label for="v1" class="form-label">Valor A</label> <input type="number" step="any" id="v1" required>
+            <label for="v2" class="form-label">Valor B</label> <input type="number" step="any" id="v2" required>
+            <label for="oper" class="form-label">Operação</label>
+            <select id="oper" class="form-select">
+                <option value="somar">Soma</option>
+                <option value="subtrair">Subtração</option>
+                <option value="multiplicar">Multiplicação</option>
+                <option value="dividir">Divisão</option>
+                <option value="exponencial">Potência</option>
+            </select>
+            <button type="submit" class="btn btn-success">Executar</button>
+            <p id="Teste">Tenha um Bom dia!!</p>
+        </form>
+        <div class="alert alert-success" id="resp">O resultado aparece aqui</div>
+        <script src="ROT_MOD1_NC3.js"></script>
+        <script>
+            const executar = (evento) => {
+                evento.preventDefault();
+                const a = Number(document.getElementById("v1").value);
+                const b = Number(document.getElementById("v2").value);
+                const operacao = document.getElementById("oper").value;
+                // O objeto associa cada valor do select à função correspondente.
+                const operacoes = { somar, subtrair, multiplicar, dividir, exponencial };
+                const resultado = operacoes[operacao](a, b);
+                document.getElementById("resp").textContent =
+                    resultado === null ? "Não é possível dividir por zero." : `O resultado é ${resultado}`;
+            };
+            document.getElementById("form-calculadora").addEventListener("submit", executar);
+            const msg = document.getElementById("Teste");
+            const hora = new Date().getHours();
+            msg.textContent = 
+                hora >= 18 ? "Boa Noite!!!": 
+                hora >= 12? "Boa Tarde!!!": 
+                "Bom Dia!!!";
+        </script>
+    </body>
+</html>

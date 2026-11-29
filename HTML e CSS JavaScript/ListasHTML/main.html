@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head> <meta charset="utf-8">
+        <title>
+            Listas em HTML
+        </title>
+        <style>
+            /* CSS substitui os atributos visuais obsoletos de table. */
+            table { width: 50%; border-collapse: collapse; margin-bottom: 2rem; }
+            th, td { border: 2px solid #333; padding: 0.4rem; }
+        </style>
+    </head>
+    <body>
+        <p>Ordenada</p>
+        <ol>
+            <li>Primeiro Item</li>
+            <li>Segundo Item</li>
+            <li>Terceiro Item</li>
+            <li>Quarto Item</li>
+        </ol>
+        <p><u>Não</u> Ordenada</p>
+        <ul>
+            <li>Primeiro Item</li>
+            <li>Segundo Item</li>
+            <li>Terceiro Item</li>
+
+        </ul>
+        <p>Lista de Definição</p>
+        <dl>
+            <dt>Primeiro Item da Lista</dt>
+            <dd>Descrição do primeiro Item</dd>
+            <dt>Segundo Item da Lista</dt>
+            <dd>Descrição do Segundo Item</dd>
+            <dt>Terceiro Item da Lista</dt>
+            <dd>Descrição do Terceiro Item</dd>
+        </dl>
+
+        <!-- Tabela simples -->
+        <h2><b>Tabela Simples</b></h2>
+        <table>
+            <tbody>
+            <tr>
+                <td>Alex</td>
+                <td>HTML</td>
+                <td>10</td>
+            </tr>
+            <tr>
+                <td>Ana</td>
+                <td>HTML</td>
+                <td>10</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <!-- Tabela com Título-->
+         <h2>Tabela com Título</h2>
+         <table>
+            <tbody>
+            <tr>
+                <th>Aluno</th>
+                <th>Disciplina</th>
+                <th>Nota</th>
+            </tr>
+            <tr>
+                <td>Alex</td>
+                <td>HTML</td>
+                <td>10</td>
+            </tr>
+            <tr>
+                <td>Ana</td>
+                <td>HTML</td>
+                <td>10</td>
+            </tr>
+            </tbody>
+         </table>
+
+         <!-- Tabela com Cabeçalho e rodapé-->
+         <h2>Tabela com Cabeçalho e rodapé</h2>
+         <table>
+            <thead>
+                <tr>
+                    <th>Mês</th>
+                    <th>Horas/Aula</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Junho</td>
+                    <td>40</td>
+                </tr>
+                <tr>
+                    <td>Julho</td>
+                    <td>30</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th>Total</th>
+                    <th>70</th>
+                </tr>
+            </tfoot>
+         </table>
+
+         <!--Tablea com ColSpan-->
+         <h2>Tabela com colspan</h2>
+         <table>
+            <tbody>
+            <tr>
+                <td>Aluno</td>
+                <td colspan="2">Disciplina</td>
+            </tr>
+            <tr>
+                <td>Alex</td>
+                <td>HTML</td>
+                <td>Ambiente WEB</td>
+            </tr>
+            </tbody>
+         </table>
+    </body>
+</html>

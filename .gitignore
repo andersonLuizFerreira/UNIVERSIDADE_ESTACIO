@@ -1,4 +1,4 @@
-﻿# ===== Compilados C =====
+# Compilados C
 *.exe
 *.out
 *.o
@@ -7,24 +7,28 @@
 *.so
 *.dll
 
-# ===== Debug =====
-*.log
-*.stackdump
+# Arquivos temporários do Python
+__pycache__/
+*.py[cod]
 
-# ===== VS Code =====
+# Configurações locais e segredos
+.env
+.env.*
+!.env.example
+
+# Arquivos gerados por IDEs
+.vs/
 .vscode/
 
-# ===== Build =====
+# Build, depuração e temporários do sistema
 build/
 bin/
 Debug/
 Release/
-
-# ===== Windows =====
-Thumbs.db
-Desktop.ini
-
-# ===== Temporários =====
+*.log
+*.stackdump
 *.tmp
 *.temp
+Thumbs.db
+Desktop.ini
 

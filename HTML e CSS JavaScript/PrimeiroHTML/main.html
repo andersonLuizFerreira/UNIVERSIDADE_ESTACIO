@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+ <head><meta charset="utf-8">
+    <style>
+        body {
+            background-color: linen;
+
+        }
+
+        h1 {
+            color: red;
+            margin-left: 40px;
+        }
+
+        h2 {
+            color: maroon;
+            margin-left: 40px;
+        }
+
+        p {
+            text-align: justify;
+            margin-left: 50px;
+        }
+        #teste {
+            color: blue;
+        }
+
+        .lampada {
+            width: 100px;
+        }
+    </style>
+    <title>
+        Primeira Pagina HTML
+    </title>
+</head>
+<body>
+    <h1>Titulo com h1</h1>
+    <p id="teste">Texto do parágrafo. Estamos estudando o uso de CSS em páginas web estruturadas
+        com HTML.</p>
+    <h2>Titulo com h2</h2>
+    <p>Com CSS, podemos alterar o estilo de páginas web. Podemos inserir os códigos
+        CSS de diferentes formas. Neste exemplo, estamos utilizando o CSS interno, para
+        facilitar a visualização.</p>
+    <button type="button" onclick="document.getElementById('myImage').src='pic_bulbon.gif'">Acender</button>
+    <img id="myImage" class="lampada" src="pic_bulboff.gif" alt="Lâmpada apagada">
+    <button type="button" onclick="document.getElementById('myImage').src='pic_bulboff.gif'">Apagar</button>
+</body>
+
+</html>
